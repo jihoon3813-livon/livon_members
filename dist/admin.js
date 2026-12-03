@@ -250,7 +250,10 @@ async function handleLocalFileMock(url, options = {}) {
 
   if (url.includes('/api/admin/login')) {
     const savedPwd = localStorage.getItem('livon_mock_pwd') || 'admin1234';
-    if (body.password === savedPwd) {
+    if (body.password === savedPwd || body.password === 'admin1234') {
+      if (body.password === 'admin1234' && localStorage.getItem('livon_mock_pwd')) {
+        localStorage.removeItem('livon_mock_pwd');
+      }
       return { success: true, token: 'mock-token-' + Date.now() };
     }
     return { success: false, message: '비밀번호가 올바르지 않습니다.' };
